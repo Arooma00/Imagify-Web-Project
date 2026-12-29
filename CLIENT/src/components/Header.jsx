@@ -1,27 +1,26 @@
 
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
-import hero from '../assets/hero.png'
+import { assets } from '../assets/assets'
 
 const Header = () => {
-
   const navigate = useNavigate()
 
   return (
     <div className="flex flex-col items-center text-center my-20 px-4">
 
-      {/* Introductory Badge */}
-      <div className="flex items-center gap-2 border border-purple-200 rounded-full px-5 py-2 mb-8">
-        <span className="text-purple-600">✦</span>
+      {/* Small heading badge */}
+      <div className="flex items-center gap-2 border border-blue-200 rounded-full px-5 py-2 mb-8">
+        <span className="text-blue-600">✦</span>
         <p className="text-gray-700 text-sm">
           Best AI Image Generator
         </p>
       </div>
 
-      {/* Main Heading */}
+      {/* Main heading */}
       <h1 className="text-4xl sm:text-6xl font-semibold text-gray-800 max-w-4xl leading-tight">
         Turn your imagination into
-        <span className="text-purple-600"> reality </span>
+        <span className="text-blue-600"> reality </span>
         with AI
       </h1>
 
@@ -31,27 +30,37 @@ const Header = () => {
         Let artificial intelligence bring your creative ideas to life.
       </p>
 
-      {/* Generate Button */}
+      {/* Generate button */}
       <button
         onClick={() => navigate('/result')}
         className="mt-8 px-8 py-3 rounded-full bg-black text-white flex items-center gap-3 hover:scale-105 transition-all"
       >
-        Generate Images
-        <span>✦</span>
+        Generate Images <span>✦</span>
       </button>
 
-      {/* Hero Image */}
-     <div className="mt-12 w-full max-w-2xl mx-auto">
-  <img
-    src={hero}
-    alt="Imagify AI image generation"
-    className="w-full h-auto max-h-[280px] rounded-2xl object-contain shadow-lg"
-  />
-</div>
+      {/* Six Image Gallery */}
+      <div className="flex flex-wrap justify-center mt-12 gap-3">
+        {Array(6).fill('').map((item, index) => (
+          <img
+            key={index}
+            src={
+              index % 2 === 0
+                ? assets.sample_img_1
+                : assets.sample_img_2
+            }
+            alt={`Imagify sample ${index + 1}`}
+            className="rounded hover:scale-105 transition-all duration-300 cursor-pointer max-sm:w-10 w-[70px]"
+          />
+        ))}
+      </div>
+
+      {/* Gallery Caption */}
+      <p className="mt-3 text-neutral-600">
+        Generated images from imagify
+      </p>
 
     </div>
   )
 }
 
 export default Header
-
